@@ -60,7 +60,8 @@ class BootAPI:
     def encryption_keys(self):
         return self._encryption_keys_client
 
-    @functools.lru_cache
+    # The bounded cache reuses the client for a resource kind.
+    @functools.lru_cache  # noqa: B019
     def resources(self, kind: str) -> clients.ResourcesClient:
         return clients.ResourcesClient(self._base_url, kind)
 
