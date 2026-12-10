@@ -14,7 +14,7 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 import typing as tp
-from urllib.parse import urljoin
+from urllib import parse
 import uuid as sys_uuid
 
 from exordos_seed.common.http import base
@@ -40,7 +40,7 @@ class BaseModelClient(base.HttpClient):
         return self._base_url + self.__collection_url__
 
     def _resource_url(self, uuid: sys_uuid.UUID):
-        return urljoin(self._collection_url(), str(uuid))
+        return parse.urljoin(self._collection_url(), str(uuid))
 
     def get(self, uuid: sys_uuid.UUID) -> models.SimpleViewMixin:
         url = self._resource_url(uuid)
@@ -75,10 +75,10 @@ class BaseModelClient(base.HttpClient):
         **kwargs,
     ) -> dict[str, tp.Any] | None:
         url = self._resource_url(uuid) + "/"
-        action_url = urljoin(urljoin(url, self.ACTIONS_KEY) + "/", name)
+        action_url = parse.urljoin(parse.urljoin(url, self.ACTIONS_KEY) + "/", name)
 
         if invoke:
-            action_url = urljoin(action_url + "/", self.INVOKE_KEY)
+            action_url = parse.urljoin(action_url + "/", self.INVOKE_KEY)
             resp = self._request("POST", action_url, data=kwargs)
         else:
             resp = self._request("GET", action_url, params=kwargs)

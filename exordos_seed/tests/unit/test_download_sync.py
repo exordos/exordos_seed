@@ -5,7 +5,7 @@ import gzip
 import hashlib
 import io
 import os
-from pathlib import Path
+import pathlib
 import tempfile
 import unittest
 from unittest import mock
@@ -34,7 +34,7 @@ class ImageWritebackTest(unittest.TestCase):
                 payload = encode(data)
                 response = io.BytesIO(payload)
                 response.headers = {"Content-Length": str(len(payload))}
-                destination = Path(root) / "image"
+                destination = pathlib.Path(root) / "image"
                 synchronized_sizes = []
                 progress = []
 
@@ -82,7 +82,7 @@ class ImageWritebackTest(unittest.TestCase):
         ):
             http.stream_to_file(
                 "https://repo.example/image.zst",
-                str(Path(root) / "image"),
+                str(pathlib.Path(root) / "image"),
                 chunk_handler=progress,
             )
         progress.assert_not_called()
@@ -92,7 +92,7 @@ class ImageWritebackTest(unittest.TestCase):
             with self.subTest(data=data), tempfile.TemporaryDirectory() as root:
                 response = io.BytesIO(data)
                 response.headers = {"Content-Length": str(len(data))}
-                destination = Path(root) / "image"
+                destination = pathlib.Path(root) / "image"
                 with (
                     mock.patch.object(
                         http.urllib.request, "urlopen", return_value=response
@@ -120,7 +120,7 @@ class ImageWritebackTest(unittest.TestCase):
                 side_effect=lambda fd: sizes.append(os.fstat(fd).st_size),
             ),
         ):
-            destination = Path(root) / "image"
+            destination = pathlib.Path(root) / "image"
             http.stream_to_file(
                 "https://repo.example/image.raw", str(destination), chunk_size=7
             )

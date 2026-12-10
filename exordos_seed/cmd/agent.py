@@ -19,7 +19,7 @@ import logging
 from exordos_seed.common import constants as c
 from exordos_seed.common import utils
 from exordos_seed.common.orch import core
-from exordos_seed.services.agent import SeedOSAgentService
+from exordos_seed.services import agent
 
 
 def _is_autonomous_mode(cfg: dict) -> bool:
@@ -59,7 +59,7 @@ def main():
             boot_endpoint=cfg[c.GC_CMDLINE_KEY_BOOT_API],
         )
 
-    service = SeedOSAgentService(core_client=core_client, iter_min_period=3)
+    service = agent.SeedOSAgentService(core_client=core_client, iter_min_period=3)
 
     service.start()
 
